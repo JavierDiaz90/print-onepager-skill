@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>One Pager — Template</title>
+<!-- A4 print-ready one-pager · institutional "sand" style.
+     Copy this file, replace the content, then verify fit (see SKILL.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ---- surfaces (sand) ---- */
+    --ink:#1b1a15;          /* warm near-black, primary text */
+    --ink-2:#2c2a23;
+    --paper:#f4f2ea;        /* the sheet */
+    --paper-2:#ece8dd;      /* footer band */
+    --card:#fffefb;         /* card surface */
+    --grey-1:#eeeae0;       /* icon fill */
+    --grey-3:#d6d1c4;       /* hairlines */
+    --grey-4:#8c887c;
+    --grey-5:#615d52;       /* muted text */
+    --hero-0:#13120d;       /* warm charcoal */
+    --hero-1:#23211a;
+    /* ---- accents (use sparingly) ---- */
+    --accent:#3F49E1;       /* indigo — brand: eyebrows, numbers, titles, CTAs */
+    --accent-soft:#AEB5F4;  /* periwinkle — accent on the dark hero */
+    --ok:#1E8E55;           /* emerald — success/validation only */
+    --ok-soft:rgba(30,142,85,0.12);
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    background:#cbc8bd;     /* desk color behind the sheet (screen only) */
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+
+  /* ---------- A4 sheet ---------- */
+  .sheet {
+    width:210mm; height:297mm;
+    margin:18px auto;
+    background:var(--paper);
+    overflow:hidden; position:relative;
+    box-shadow:0 8px 40px rgba(0,0,0,0.22);
+    display:flex; flex-direction:column;
+  }
+  @page { size:A4; margin:0; }
+  @media print { body { background:#fff; } .sheet { margin:0; box-shadow:none; } }
+
+  /* ---------- HERO (dark, textured) ---------- */
+  .hero {
+    flex-shrink:0;
+    background:
+      radial-gradient(420px 240px at 4% 0%, rgba(255,250,235,0.05), transparent 60%),
+      radial-gradient(560px 380px at 99% 58%, rgba(85,96,230,0.30), transparent 62%),
+      linear-gradient(155deg, var(--hero-1), var(--hero-0));
+    color:#f4f2ea; padding:7mm 12mm 6mm; position:relative; overflow:hidden;
+  }
+  .hero::after {  /* faded dot grid */
+    content:''; position:absolute; inset:0; pointer-events:none; opacity:0.4; z-index:0;
+    background-image:radial-gradient(circle, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  .hero-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+  .hero-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:6mm; position:relative; z-index:2; }
+  .brand { display:flex; align-items:center; gap:11px; }
+  .brand .logo { font-weight:800; font-size:17px; letter-spacing:0.04em; }  /* swap for an <img src="assets/logo.svg"> */
+  .brand .tag { font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.26em; text-transform:uppercase; color:rgba(244,242,234,0.5); }
+  .hero-top .url { font-family:'JetBrains Mono',monospace; font-size:9.5px; color:rgba(244,242,234,0.5); letter-spacing:0.06em; }
+  .hero-main { display:grid; grid-template-columns:1.25fr 1fr; gap:8mm; align-items:center; position:relative; z-index:2; }
+  .hero-kicker { font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent-soft); margin-bottom:10px; }
+  h1 { font-family:'Source Serif 4',Georgia,serif; font-size:33px; font-weight:500; line-height:1.04; letter-spacing:-0.02em; margin:0 0 10px; }
+  .hero-sub { font-size:10.5px; line-height:1.5; color:rgba(244,242,234,0.7); margin:0; max-width:340px; }
+  .hero-sub strong { color:#fff; font-weight:600; }
+
+  /* hero mockup card (a product UI preview) */
+  .mock { background:var(--card); color:var(--ink); border-radius:7px; border:1px solid rgba(0,0,0,0.06);
+    box-shadow:0 18px 36px -18px rgba(0,0,0,0.55); padding:11px 12px; font-size:9px; }
+  .mock-h { display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; }
+  .mock-h .mt { font-weight:700; font-size:11px; color:var(--accent); }
+  .mock-h .ms { font-size:8px; color:var(--grey-5); }
+  .mchip { font-family:'JetBrains Mono',monospace; font-size:7.5px; font-weight:600; padding:3px 8px; border-radius:4px; background:var(--ok-soft); color:var(--ok); display:inline-flex; align-items:center; gap:5px; letter-spacing:0.04em; }
+  .mchip .d { width:5px; height:5px; border-radius:50%; background:var(--ok); }
+  .rstep { display:flex; align-items:center; gap:8px; padding:4px 0; }
+  .rstep .ic { width:21px; height:21px; border-radius:5px; background:var(--grey-1); border:1px solid var(--grey-3); color:var(--ink); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .rstep .ic svg { width:12px; height:12px; }
+  .rstep .rl { font-weight:700; font-size:9px; }
+  .rstep .rv { font-size:7.5px; color:var(--grey-5); }
+  .msim { border-top:1px dashed var(--grey-3); margin-top:6px; padding-top:6px; }
+  .msim .r { display:flex; justify-content:space-between; font-size:8.5px; padding:1.5px 0; }
+  .msim .r .k { color:var(--grey-5); } .msim .r .v { font-weight:700; } .msim .r .v.pos { color:var(--ok); }
+
+  /* ---------- BODY ---------- */
+  .body { flex:1 1 auto; padding:5mm 12mm 5mm; display:flex; flex-direction:column; justify-content:space-between; }
+  .sec { margin-bottom:2mm; }
+  .sec:last-child { margin-bottom:0; }
+  .sec-h { font-family:'JetBrains Mono',monospace; font-size:8px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); font-weight:600; display:flex; align-items:center; gap:9px; margin-bottom:7px; }
+  .sec-h::after { content:''; flex:1; height:1px; background:var(--grey-3); }
+  .sec-title { font-family:'Source Serif 4',Georgia,serif; font-size:17px; font-weight:500; letter-spacing:-0.01em; margin:0 0 3px; line-height:1.12; }
+  .sec-lead { font-size:9px; color:var(--grey-5); margin:0 0 10px; max-width:560px; }
+
+  /* numbered step row */
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .step { background:var(--card); border:1px solid var(--grey-3); border-radius:5px; padding:14px 12px; }
+  .step .n { font-family:'JetBrains Mono',monospace; font-size:8.5px; font-weight:700; color:var(--accent); letter-spacing:0.1em; }
+  .step .t { font-size:11px; font-weight:700; margin:13px 0 6px; letter-spacing:-0.01em; }
+  .step .d { font-size:8.8px; color:var(--grey-5); line-height:1.55; margin:0; }
+
+  /* 2x2 feature grid */
+  .grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  .g2 { display:flex; gap:12px; background:var(--card); border:1px solid var(--grey-3); border-radius:5px; padding:14px; }
+  .g2ic { width:32px; height:32px; border-radius:6px; background:var(--grey-1); border:1px solid var(--grey-3); display:flex; align-items:center; justify-content:center; color:var(--ink); flex-shrink:0; }
+  .g2ic svg { width:18px; height:18px; }
+  .g2t { font-size:11px; font-weight:700; margin:2px 0 4px; }
+  .g2d { font-size:8.8px; color:var(--grey-5); line-height:1.55; margin:0; }
+
+  /* copy-left / boxed-stats-right split */
+  .route-split { display:grid; grid-template-columns:1.3fr 1fr; gap:12mm; align-items:center; }
+  .route-split .sec-lead { margin-bottom:0; }
+  .rs-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .rs-stats .stat { background:var(--card); border:1px solid var(--grey-3); border-radius:6px; padding:18px 8px; text-align:center; display:flex; flex-direction:column; justify-content:center; }
+  .rs-stats .stat .v { font-family:'Source Serif 4',Georgia,serif; font-size:13px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); line-height:1.1; }
+  .rs-stats .stat .l { font-family:'JetBrains Mono',monospace; font-size:6.8px; letter-spacing:0.05em; text-transform:uppercase; color:var(--grey-5); margin-top:5px; line-height:1.3; }
+
+  /* light bordered positioning banner */
+  .posbanner { background:var(--card); border:1px solid var(--grey-3); border-radius:6px; padding:6mm 8mm; text-align:center; }
+  .posbanner .pt { font-family:'Source Serif 4',serif; font-size:18px; font-weight:500; margin:0 0 6px; letter-spacing:-0.01em; }
+  .posbanner .ps { font-family:'JetBrains Mono',monospace; font-size:8px; letter-spacing:0.1em; color:var(--grey-5); margin:0; text-transform:uppercase; }
+
+  /* ---------- trust line (partners / backers) ---------- */
+  .trust { flex-shrink:0; background:var(--paper); border-top:1px solid var(--grey-3); padding:3mm 12mm; text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:7.6px; color:var(--grey-5); letter-spacing:0.03em; line-height:1.7; }
+  .trust .lbl { color:var(--ink); font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-right:8px; }
+  .trust .sep { margin:0 10px; color:var(--grey-3); }
+
+  /* ---------- FOOTER ---------- */
+  .foot { flex-shrink:0; background:var(--paper-2); border-top:1px solid var(--grey-3); padding:6mm 12mm; display:grid; grid-template-columns:1.7fr 1fr; gap:10mm; }
+  .foot .fh { font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin:0 0 9px; color:var(--ink); }
+  .foot .fi { font-size:8px; color:var(--grey-5); line-height:1.45; margin-bottom:6px; display:flex; gap:7px; }
+  .foot .fi .fn { font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--ink); flex-shrink:0; width:82px; white-space:nowrap; }
+  .foot .fi strong { color:var(--ink); }
+  .foot .cr { font-family:'JetBrains Mono',monospace; font-size:8.5px; color:var(--grey-5); margin-bottom:7px; display:flex; align-items:center; }
+  .foot .cr .role { display:inline-block; width:30px; color:var(--ink); }
+  .foot .tg { width:12px; height:12px; margin-right:6px; flex-shrink:0; }
+  .foot .cr a { color:var(--ink); text-decoration:underline; text-underline-offset:2px; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <!-- ===================== HERO ===================== -->
+  <div class="hero">
+    <!-- faint vertical contour lines (texture) -->
+    <svg class="hero-lines" viewBox="0 0 800 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#AEB5F4" stroke-width="1" opacity="0.13">
+        <path d="M70 -10 C 52 70, 88 150, 70 240"/>
+        <path d="M170 -10 C 152 70, 188 150, 170 240"/>
+        <path d="M270 -10 C 252 70, 288 150, 270 240"/>
+        <path d="M370 -10 C 352 70, 388 150, 370 240"/>
+        <path d="M470 -10 C 452 70, 488 150, 470 240"/>
+        <path d="M570 -10 C 552 70, 588 150, 570 240"/>
+        <path d="M670 -10 C 652 70, 688 150, 670 240"/>
+        <path d="M760 -10 C 742 70, 778 150, 760 240"/>
+      </g>
+    </svg>
+
+    <div class="hero-top">
+      <div class="brand"><span class="logo">BRAND</span><span class="tag">Product</span></div>
+      <span class="url">yoursite.com/product</span>
+    </div>
+
+    <div class="hero-main">
+      <div>
+        <div class="hero-kicker">Eyebrow / Category</div>
+        <h1>A one-line promise,<br>in plain language.</h1>
+        <p class="hero-sub">One or two sentences of supporting context, with the <strong>key phrase</strong> emphasized. Say what it is and who it's for — nothing more.</p>
+      </div>
+
+      <!-- mockup card: a small, believable product preview -->
+      <div class="mock">
+        <div class="mock-h">
+          <div><div class="mt">Product Preview</div><div class="ms">A real, specific subtitle</div></div>
+          <span class="mchip"><span class="d"></span>Live</span>
+        </div>
+        <div class="rstep"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14M16 5l3 3-3 3M19 16H5m3 3-3-3 3-3"/></svg></span><div><div class="rl">Step one</div><div class="rv">short detail</div></div></div>
+        <div class="rstep"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15c0-5 4-8 9-8s9 3 9 8M3 15h18"/></svg></span><div><div class="rl">Step two</div><div class="rv">short detail</div></div></div>
+        <div class="rstep"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span><div><div class="rl">Step three</div><div class="rv">short detail</div></div></div>
+        <div class="msim">
+          <div class="r"><span class="k">A metric</span><span class="v">value</span></div>
+          <div class="r"><span class="k">A status</span><span class="v pos">All good</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BODY ===================== -->
+  <div class="body">
+
+    <!-- SECTION: numbered steps -->
+    <div class="sec">
+      <div class="sec-h">How it works</div>
+      <h2 class="sec-title">A short, declarative section title.</h2>
+      <p class="sec-lead">One line of lead copy that frames the four steps below.</p>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><div class="t">First step</div><p class="d">A sentence describing what happens and why it matters.</p></div>
+        <div class="step"><div class="n">02</div><div class="t">Second step</div><p class="d">A sentence describing what happens and why it matters.</p></div>
+        <div class="step"><div class="n">03</div><div class="t">Third step</div><p class="d">A sentence describing what happens and why it matters.</p></div>
+        <div class="step"><div class="n">04</div><div class="t">Fourth step</div><p class="d">A sentence describing what happens and why it matters.</p></div>
+      </div>
+    </div>
+
+    <!-- SECTION: 2x2 feature grid -->
+    <div class="sec">
+      <div class="sec-h">Capabilities</div>
+      <h2 class="sec-title">Four things worth saying.</h2>
+      <div class="grid2">
+        <div class="g2"><span class="g2ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg></span><div><div class="g2t">A capability</div><p class="g2d">One or two lines explaining what it is and why a buyer cares.</p></div></div>
+        <div class="g2"><span class="g2ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg></span><div><div class="g2t">A capability</div><p class="g2d">One or two lines explaining what it is and why a buyer cares.</p></div></div>
+        <div class="g2"><span class="g2ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="g2t">A capability</div><p class="g2d">One or two lines explaining what it is and why a buyer cares.</p></div></div>
+        <div class="g2"><span class="g2ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><div class="g2t">A capability</div><p class="g2d">One or two lines explaining what it is and why a buyer cares.</p></div></div>
+      </div>
+    </div>
+
+    <!-- SECTION: copy left, boxed stats/value-props right -->
+    <div class="sec">
+      <div class="sec-h">A second theme</div>
+      <div class="route-split">
+        <div>
+          <h2 class="sec-title">Copy on the left.</h2>
+          <p class="sec-lead">A couple of lines describing the value, with the three boxes on the right reinforcing it. Use credible stats or qualitative value props — not vanity counts.</p>
+        </div>
+        <div class="rs-stats">
+          <div class="stat"><div class="v">$17B+</div><div class="l">Settled</div></div>
+          <div class="stat"><div class="v">99.9%</div><div class="l">Success rate</div></div>
+          <div class="stat"><div class="v">60+</div><div class="l">Organizations</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: light bordered positioning banner -->
+    <div class="sec">
+      <div class="posbanner">
+        <p class="pt">A sharp positioning statement.</p>
+        <p class="ps">Supporting · qualities · separated · by · dots</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== TRUST LINE (optional) ===================== -->
+  <div class="trust">
+    <span class="lbl">Integration partners</span>Name · Name · Name · Name · Name
+    <span class="sep">|</span>
+    <span class="lbl">Backed by</span>Investor · Investor · Investor · Investor
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <div class="foot">
+    <div>
+      <h3 class="fh">What's important to us</h3>
+      <div class="fi"><span class="fn">01 Security</span><span>A concrete, verifiable trust statement — established date, audit count, track record.</span></div>
+      <div class="fi"><span class="fn">02 Principle</span><span>A second trust statement that an institutional buyer would care about.</span></div>
+      <div class="fi"><span class="fn">03 Principle</span><span>A third trust statement. Keep these factual, not adjective-laden.</span></div>
+    </div>
+    <div>
+      <h3 class="fh">Get in touch</h3>
+      <div class="cr"><span class="role">BD</span><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M17.8 7.3l-2 9.6c-.15.66-.55.82-1.1.51l-3.05-2.25-1.47 1.42c-.16.16-.3.3-.62.3l.22-3.1 5.66-5.12c.25-.22-.05-.34-.38-.12l-7 4.4-3.02-.94c-.66-.2-.67-.66.14-.97l11.8-4.55c.55-.2 1.03.13.85.97z"/></svg><a href="#">@handle</a></div>
+      <div class="cr"><span class="role">CEO</span><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M17.8 7.3l-2 9.6c-.15.66-.55.82-1.1.51l-3.05-2.25-1.47 1.42c-.16.16-.3.3-.62.3l.22-3.1 5.66-5.12c.25-.22-.05-.34-.38-.12l-7 4.4-3.02-.94c-.66-.2-.67-.66.14-.97l11.8-4.55c.55-.2 1.03.13.85.97z"/></svg><a href="#">@handle</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
