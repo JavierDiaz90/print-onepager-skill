@@ -5,7 +5,7 @@ serious institutional "sand" style — warm paper, charcoal ink, serif headlines
 restrained indigo + green accents, a textured dark hero, boxed stats, and partner/backer trust
 lines — that fit **exactly on a single A4 page** for clean PDF export.
 
-![template preview](assets/template.html)
+![Template preview — a complete A4 one-pager in the institutional sand style](assets/preview.png)
 
 ## What's in here
 
